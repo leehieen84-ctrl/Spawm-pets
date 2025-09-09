@@ -1,0 +1,16 @@
+-- Trong ServerScriptService
+local PetModels = game.ServerStorage.Pets
+local PetFolder = workspace.PetArea
+
+game.ReplicatedStorage.SpawnPet.OnServerEvent:Connect(function(player, petName)
+    if player.leaderstats and player.leaderstats.Coin.Value >= PetCost[petName] then
+        player.leaderstats.Coin.Value -= PetCost[petName]
+        local pet = PetModels:FindFirstChild(petName):Clone()
+        pet.Parent = PetFolder
+        pet:SetPrimaryPartCFrame(player.Character.HumanoidRootPart.CFrame * CFrame.new(0, 5, 0))
+    end
+end)
+local btn = script.Parent.Button
+btn.MouseButton1Click:Connect(function()
+    game.ReplicatedStorage.SpawnPet:FireServer("Raccoon")
+end)
